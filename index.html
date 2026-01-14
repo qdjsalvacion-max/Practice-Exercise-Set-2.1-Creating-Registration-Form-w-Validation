@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stardew Valley – Registration</title>
+
+<!-- PIXEL FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Press Start 2P", cursive;
+
+    background-image: url("https://wallpaperaccess.com/full/1547809.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* ✅ DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+}
+
+/* ===== FLOATING LEAVES ===== */
+.floating-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.floating-bg span {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: #6fa84f;
+    border-radius: 4px 50% 4px 50%;
+    opacity: 0.6;
+    animation: leafFloat 20s linear infinite;
+}
+
+.floating-bg span:nth-child(1) { left: 10%; animation-duration: 24s; }
+.floating-bg span:nth-child(2) { left: 30%; animation-duration: 18s; }
+.floating-bg span:nth-child(3) { left: 55%; animation-duration: 26s; }
+.floating-bg span:nth-child(4) { left: 80%; animation-duration: 22s; }
+
+@keyframes leafFloat {
+    from { transform: translateY(-10%) rotate(0deg); }
+    to   { transform: translateY(120vh) rotate(360deg); }
+}
+
+/* ===== FLOATING CHICKEN ===== */
+.chicken {
+    position: absolute;
+    bottom: 3px;
+    right: 10px;
+    width: 48px;
+    image-rendering: pixelated;
+    animation: chickenWalk 2s steps(4) infinite alternate;
+}
+
+@keyframes chickenWalk {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-12px); }
+}
+
+/* ===== FORM CONTAINER ===== */
+.container {
+    width: 520px;
+    max-height: 88vh;
+    background: #f6e6c1;
+    border: 6px solid #8b5a2b;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 20px 0 #5c3a1e, 0 35px 60px rgba(0,0,0,0.5);
+    overflow-y: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== TITLE ===== */
+h2 {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 18px;
+    color: #5c3a1e;
+    letter-spacing: 1px;
+}
+
+/* ===== GRID ===== */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.full-width { grid-column: span 2; }
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== INPUTS ===== */
+label {
+    font-size: 10px;
+    color: #5c3a1e;
+    margin-bottom: 4px;
+}
+
+input {
+    padding: 9px;
+    border-radius: 6px;
+    border: 2px solid #8b5a2b;
+    font-size: 10px;
+    font-family: inherit;
+    background: #fffdf6;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3cb371;
+}
+
+/* ===== ERRORS ===== */
+.error {
+    font-size: 9px;
+    color: #b22222;
+    margin-top: 3px;
+}
+
+/* ===== CHECKBOX ===== */
+.checkbox-wrapper {
+    margin-top: 10px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 9px;
+    color: #5c3a1e;
+}
+
+/* ===== BUTTON ===== */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 18px;
+    background: linear-gradient(to bottom, #7ec850, #4e9f3d);
+    color: #fff;
+    border: 3px solid #3a7d2c;
+    border-radius: 10px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+/* ===== LINK ===== */
+.login-link {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 10px;
+    color: #5c3a1e;
+}
+
+.login-link a {
+    color: #3a7d2c;
+    font-weight: bold;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="floating-bg">
+    <span></span><span></span><span></span><span></span>
+</div>
+
+<div class="container">
+
+    <!-- Stardew Valley Chicken -->
+    <img
+        src="https://art.pixilart.com/be503a2a4a637a5.png"
+        class="chicken"
+        alt="Chicken">
+
+    <h2>WELCOME TO PELICAN TOWN</h2>
+
+    <form onsubmit="return validateForm()">
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input id="firstName">
+                <div class="error" id="fnameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input id="lastName">
+                <div class="error" id="lnameError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input id="username">
+                <div class="error" id="userError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password">
+                <div class="error" id="passwordError"></div>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="confirmPassword">
+                <div class="error" id="confirmError"></div>
+            </div>
+
+            <div class="full-width checkbox-wrapper">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms">
+                    <label for="terms">I agree to the town rules</label>
+                </div>
+                <div class="error" id="termsError"></div>
+            </div>
+
+        </div>
+
+        <button type="submit">START YOUR FARM</button>
+
+        <div class="login-link">
+            Already a farmer? <a href="#">Load Save</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let valid = true;
+    document.querySelectorAll(".error").forEach(e => e.textContent = "");
+
+    if (!firstName.value) { fnameError.textContent = "Required"; valid = false; }
+    if (!lastName.value) { lnameError.textContent = "Required"; valid = false; }
+    if (!username.value) { userError.textContent = "Required"; valid = false; }
+    if (!email.value) { emailError.textContent = "Required"; valid = false; }
+    if (password.value.length < 6) {
+        passwordError.textContent = "Min 6 chars";
+        valid = false;
+    }
+    if (password.value !== confirmPassword.value) {
+        confirmError.textContent = "No match";
+        valid = false;
+    }
+    if (!terms.checked) {
+        termsError.textContent = "Must agree";
+        valid = false;
+    }
+
+    if (valid) alert("🌻 Welcome to Stardew Valley!");
+    return valid;
+}
+</script>
+
+</body>
+</html>
